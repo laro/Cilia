@@ -499,6 +499,18 @@ main li:has(span.wide) {
   padding-top: 0;
 }
 
+/* Subtitle directly below a heading (e.g. "# Cilia" + <p class="subtitle">). */
+.markdown-body :is(h1, h2):has(+ .subtitle) {
+  margin-bottom: 0;
+}
+
+.markdown-body .subtitle {
+  margin-top: 0.1rem;
+  font-size: 1.35em;
+  line-height: 1.3;
+  color: var(--color-fg-muted);
+}
+
 /* Navigation: horizontal list */
 nav {
   /* Space above the navigation */
