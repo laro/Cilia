@@ -8,7 +8,7 @@ description: "Cilia: A C++-based programming language with simplified syntax, Ca
 </span>
 
 # Cilia
-<p class="subtitle">A C++-Based Programming Language</p>
+<p class="subtitle">Programming Language</p>
 
 This is a collection of ideas for a programming language that is **based on C++**, but with
 - **CamelCase Style**  
