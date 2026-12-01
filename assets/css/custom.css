@@ -484,7 +484,7 @@ main li:has(span.wide) {
 
 /* Slightly reduce spacing *below* headings for a denser layout. */
 .markdown-body :is(h1, h2) {
-  margin-top: 1rem;
+  margin-top: 2.4rem;
   margin-bottom: 0.6rem;
 }
 
@@ -502,6 +502,7 @@ main li:has(span.wide) {
 /* Subtitle directly below a heading (e.g. "# Cilia" + <p class="subtitle">). */
 .markdown-body :is(h1, h2):has(+ .subtitle) {
   margin-bottom: 0;
+  padding-bottom: 0;
 }
 
 .markdown-body .subtitle {
