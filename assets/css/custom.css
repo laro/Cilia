@@ -501,6 +501,7 @@ main li:has(span.wide) {
 
 /* Subtitle directly below a heading (e.g. "# Cilia" + <p class="subtitle">). */
 .markdown-body :is(h1, h2):has(+ .subtitle) {
+  margin-top: 0;
   margin-bottom: 0;
   padding-bottom: 0;
 }
