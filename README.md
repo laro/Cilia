@@ -14,9 +14,11 @@ This is a collection of ideas for a programming language that is **based on C++*
 - **CamelCase Style**  
 I'd like to have the standard library roughly in the style of Swift, Java/Kotlin, JavaScript/TypeScript, or [**Qt**](https://wiki.qt.io/Qt_Coding_Style). In addition to being my personal favourite, this could also attract many developers currently using those languages.
 - **Simplified Syntax**  
-Many of C++'s shortcomings stem from the fact that it inherited from C or that backwards compatibility with existing code must be guaranteed. Cilia can call into C++ (and vice versa), but is a separate language, so its _syntax_ does not need to be backwards compatible with C++.
+Many of C++'s shortcomings stem from the fact that it inherited from C or that backwards compatibility with existing code must be guaranteed. Cilia can call into C++ (and vice versa[^1]), but is a separate language, so its _syntax_ does not need to be backwards compatible with C++.
 
 Furthermore it is a collection of – in my opinion – quite obvious ideas. And mostly taken from other programming languages, of course.
+
+[^1]: When using a compiler that supports both C++ and Cilia, of course.
 
 > **Note**  
 > Currently it is more of a **wish list**, a "thought experiment".  
@@ -103,14 +105,24 @@ Roughly in the style of Qt and Java (or JavaScript, TypeScript, Kotlin, Swift).
     - `cilia::linalg`, `cilia::geometry`
     - Helps to differentiate between classes and namespaces.
 
-Commonly all-uppercase acronyms and initialisms (e.g. `ID`, `IO`, `HTTP`, `XML`, `RGB`) follow Swift-style capitalization.
+
+### Acronyms and Initialisms
+
+Commonly all-uppercase acronyms and initialisms (e.g. `ID`, `IO`, `HTTP`, `XML`, `RGB`) follow [Swift-style capitalization](https://www.swift.org/documentation/api-design-guidelines/#general-conventions).
 
 In UpperCamelCase, acronyms remain fully uppercase:
 - `UserID`, `IOStream`, `HTTPResponse`, `XMLWriter`, `RGBColor`
 
-In lowerCamelCase, acronyms at the beginning are fully lowercase, while acronyms later in the name remain fully uppercase:
+In lowerCamelCase, acronyms at the beginning of a name are fully lowercase, while acronyms elsewhere remain fully uppercase:
 - `userID`, `ioStream`, `httpResponse`, `xmlWriter`, `rgbColor`  
-- `saveHTTP()`, `saveXML()`, `saveRGB()`
+- `sendHTTP()`, `saveXML()`, `saveRGB()`
+
+> **Note**  
+> I just can't stand "Id"[^2], "Io"[^3], or "Rgba".  
+> So kudos to Swift for bringing back this classic C++ style. Fashion repeats itself.
+
+[^2]: Unless referring to [Freud's psychoanalytic concept](https://en.wikipedia.org/wiki/Id,_ego_and_superego).
+[^3]: Unless referring to [Jupiter's moon](https://en.wikipedia.org/wiki/Io_(moon)).
 
 
 ## No Trailing Semicolons
@@ -146,5 +158,4 @@ Cilia has
 
 <!-- -->
 - `Int` instead of `int`, `long`/`long long`, `size_t`, `ssize_t`/`ptrdiff_t`
-- `Int32` instead of `int32_t` or `qint32`,
-    - so no postfix "_t" nor prefix "q", and in CamelCase.
+- `Int32` instead of `int32_t` or `qint32`
