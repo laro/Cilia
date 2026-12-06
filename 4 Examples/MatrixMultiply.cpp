@@ -1,4 +1,4 @@
-auto multiply(const matrix& A, const matrix& B) -> matrix {
+matrix multiply(const matrix& A, const matrix& B) {
     const int m = A.rows();
     const int n = A.columns();
     const int o = B.rows();

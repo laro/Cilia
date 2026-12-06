@@ -1,4 +1,4 @@
-auto sieve_of_eratosthenes(int n) -> vector<int> {
+vector<int> sieve_of_eratosthenes(int n) {
     if (n < 2) {
         return {};
     }
