@@ -64,8 +64,8 @@ In Cilia this is evident from the notation, and CiliaC adds both automatically:
 | Cilia                   | C++                                             |
 |:------------------------|:------------------------------------------------|
 | `T::Value x`            | `typename T::Value x`                           |
-| `T.value`               | `T::value`                                      |
 | `T::Rebind<Int>::Other` | `typename T::template Rebind<Int>::Other`       |
+| `T.value`               | `T::value`                                      |
 | `T.make<Int>()`         | `T::template make<Int>()`                       |
 | `obj.get<3>()`          | `obj.template get<3>()`                         |
 
