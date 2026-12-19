@@ -48,7 +48,7 @@ In Cilia, `::` is always followed by a type (or namespace),
 `.` is always followed by a value or a function:
 
 | Cilia                 | Meaning     |
-|-----------------------|-------------|
+|:----------------------|:------------|
 | `cilia::AClass`       | type        |
 | `cilia::AnEnum.value` | enum value  |
 | `cilia.variable`      | variable    |
@@ -62,7 +62,7 @@ template argument list or is a comparison. That is why C++ requires `typename` a
 In Cilia this is evident from the notation, and CiliaC adds both automatically:
 
 | Cilia                   | C++                                             |
-|-------------------------|-------------------------------------------------|
+|:------------------------|:------------------------------------------------|
 | `T::Value x`            | `typename T::Value x`                           |
 | `T.value`               | `T::value`                                      |
 | `T::Rebind<Int>::Other` | `typename T::template Rebind<Int>::Other`       |
