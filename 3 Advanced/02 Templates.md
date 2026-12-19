@@ -42,20 +42,38 @@ class KeyValuePair<type TKey, String> {
 }
 ```
 
-### Distinguish Types and Values
-To avoid having to write `type` (or `typename` in C++) before dependent names in templates:
-- Using `::` only to separate names of classes, nested types, and namespaces.
-  ```
-  cilia::text::String s
-  T::Value* x            // T::Value is a type → declaration
-  ```
-- Using `.` to separate variables, functions, or enum values from classes and/or namespaces.
-  ```
-  var y = T.Value * x    // T.Value is a value → multiplication
-  var file = cilia::streams::File.open("...")
-  var noPosition = cilia::text::String.NPos
-  var align = Alignment.Center
-  ```
+### `::` for Types, `.` for Values and Functions
+
+In Cilia, `::` is always followed by a type (or namespace),
+`.` is always followed by a value or a function:
+
+| Cilia               | Meaning     |
+|---------------------|-------------|
+| `std::AClass`       | type        |
+| `std::AnEnum.value` | enum value  |
+| `std.variable`      | variable    |
+| `std.function()`    | function    |
+
+C++ uses `::` everywhere. So when a name depends on a template parameter `T`, the
+compiler cannot know whether `T::X` is a type or a value, nor whether `<` opens a
+template argument list or is a comparison. That is why C++ requires `typename` and
+`template` there.
+
+In Cilia this is evident from the notation, and CiliaC adds both automatically:
+
+| Cilia                   | C++                                             |
+|-------------------------|-------------------------------------------------|
+| `T::Value x`            | `typename T::Value x`                           |
+| `T.value`               | `T::value`                                      |
+| `T::Rebind<Int>::Other` | `typename T::template Rebind<Int>::Other`       |
+| `T.make<Int>()`         | `T::template make<Int>()`                       |
+| `obj.get<3>()`          | `obj.template get<3>()`                         |
+
+- **`typename`** is not needed, because `::` is always followed by a type.
+- **`template` after `::`** is not needed, because types cannot be compared:
+  there, `<` always starts template arguments.
+- **`template` after `.` and `->`** is not needed thanks to a parser rule: `name<…>(` is a
+  template call. Without `(`, the character after the `>` decides; otherwise `<` is a comparison.
 
 
 ## Function Templates

@@ -159,3 +159,7 @@ Cilia has
 <!-- -->
 - `Int` instead of `int`, `long`/`long long`, `size_t`, `ssize_t`/`ptrdiff_t`
 - `Int32` instead of `int32_t` or `qint32`
+
+### Avoiding Keywords
+
+Using `::` only for types (and namespaces), `.` for values and functions, so no ~~`typename`~~ or ~~`template`~~ disambiguators are needed for dependent names (see [Templates](/advanced/templates/)).
