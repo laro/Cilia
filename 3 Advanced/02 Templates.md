@@ -69,11 +69,10 @@ In Cilia this is evident from the notation, and CiliaC adds both automatically:
 | `T.make<Int>()`         | `T::template make<Int>()`                       |
 | `obj.get<3>()`          | `obj.template get<3>()`                         |
 
-- **`typename`** is not needed, because `::` is always followed by a type.
-- **`template` after `::`** is not needed, because types cannot be compared:
-  there, `<` always starts template arguments.
-- **`template` after `.` and `->`** is not needed thanks to a parser rule: `name<…>(` is a
-  template call. Without `(`, the character after the `>` decides; otherwise `<` is a comparison.
+A `<` is unambiguous, too:
+- After `::` it always starts template arguments, because types cannot be compared.
+- After `.` and `->` a parser rule applies: `name<…>(` is a template call.
+  Without `(`, the character after the `>` decides; otherwise `<` is a comparison.
 
 
 ## Function Templates
