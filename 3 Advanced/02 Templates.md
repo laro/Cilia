@@ -47,12 +47,12 @@ class KeyValuePair<type TKey, String> {
 In Cilia, `::` is always followed by a type (or namespace),
 `.` is always followed by a value or a function:
 
-| Cilia               | Meaning     |
-|---------------------|-------------|
-| `std::AClass`       | type        |
-| `std::AnEnum.value` | enum value  |
-| `std.variable`      | variable    |
-| `std.function()`    | function    |
+| Cilia                 | Meaning     |
+|-----------------------|-------------|
+| `cilia::AClass`       | type        |
+| `cilia::AnEnum.value` | enum value  |
+| `cilia.variable`      | variable    |
+| `cilia.function()`    | function    |
 
 C++ uses `::` everywhere. So when a name depends on a template parameter `T`, the
 compiler cannot know whether `T::X` is a type or a value, nor whether `<` opens a
