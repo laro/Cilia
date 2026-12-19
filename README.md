@@ -18,7 +18,7 @@ Many of C++'s shortcomings stem from the fact that it inherited from C or that b
 
 Furthermore it is a collection of – in my opinion – quite obvious ideas. And mostly taken from other programming languages, of course.
 
-[^1]: When using a compiler that supports both C++ and Cilia, of course.
+[^1]: Only when using a compiler that supports both C++ and Cilia, of course.
 
 > **Note**  
 > Currently it is more of a **wish list**, a "thought experiment".  
