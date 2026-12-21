@@ -121,8 +121,42 @@ In lowerCamelCase, acronyms at the beginning of a name are fully lowercase, whil
 > I just can't stand "Id"[^2], "Io"[^3], or "Rgba".  
 > So kudos to Swift for bringing back this classic C++ style. Fashion repeats itself.
 
-[^2]: Unless referring to [Freud's psychoanalytic concept](https://en.wikipedia.org/wiki/Id,_ego_and_superego).
-[^3]: Unless referring to [Jupiter's moon](https://en.wikipedia.org/wiki/Io_(moon)).
+[^2]: Unless referring to Freud's psychoanalytic concept of['id, ego and superego'](https://en.wikipedia.org/wiki/Id,_ego_and_superego).
+[^3]: Unless referring to Jupiter's moon [Io](https://en.wikipedia.org/wiki/Io_(moon)).
+
+
+## Simplifications
+
+### Const Reference as Default Parameter Passing
+
+`multiply(Image img, Float factor, Float constant)` passes the img as const reference.
+
+
+### Simpler `for`-Loop Syntax
+
+`for i in 1..10 { ... }` instead of `for (int i = 1; i <= 10; ++i) { ... }`.
+
+
+### Simpler/Clearer Keywords
+
+C++ has a "tradition" of complicated names, keywords or reuse of keywords, simply as to avoid compatibility problems with old code, which may have used one of the new keywords as name (of a variable, function, class, or namespace). Cilia uses simpler, clearer keywords.
+
+Cilia has
+- `var` instead of ~~`auto`~~ in variable declarations
+- `func` instead of ~~`auto`~~ in function declarations
+- `type` instead of ~~`typename`~~
+- `await` instead of ~~`co_await`~~
+- `yield` instead of ~~`co_yield`~~
+- `return` instead of ~~`co_return`~~
+
+<!-- -->
+- `Int` instead of `int`, `long`/`long long`, `size_t`, `ssize_t`/`ptrdiff_t`
+- `Int32` instead of `int32_t` or `qint32`
+
+
+### Avoiding Keywords `typename` or`template`
+
+No ~~`type[name]`~~ or ~~`template`~~ disambiguators are needed for dependent names in [templates](/advanced/templates/).
 
 
 ## No Trailing Semicolons
@@ -142,24 +176,3 @@ When we are at it, after a quick look at Python, Kotlin, Swift, JavaScript, Juli
     - Trailing semicolon used to suppress evaluation output,  
       as in Matlab, Python, Julia.
     - See [cling](https://root.cern/cling/)
-
-
-## Better Readable Keywords
-
-C++ has a "tradition" of complicated names, keywords or reuse of keywords, simply as to avoid compatibility problems with old code, which may have used one of the new keywords as name (of a variable, function, class, or namespace). Cilia uses simpler, clearer keywords.
-
-Cilia has
-- `var` instead of ~~`auto`~~ in variable declarations
-- `func` instead of ~~`auto`~~ in function declarations
-- `type` instead of ~~`typename`~~
-- `await` instead of ~~`co_await`~~
-- `yield` instead of ~~`co_yield`~~
-- `return` instead of ~~`co_return`~~
-
-<!-- -->
-- `Int` instead of `int`, `long`/`long long`, `size_t`, `ssize_t`/`ptrdiff_t`
-- `Int32` instead of `int32_t` or `qint32`
-
-### Avoiding Keywords
-
-Using `::` only for types (and namespaces), `.` for values and functions, so no ~~`typename`~~ or ~~`template`~~ disambiguators are needed for dependent names (see [Templates](/advanced/templates/)).
