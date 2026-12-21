@@ -139,7 +139,7 @@ In lowerCamelCase, acronyms at the beginning of a name are fully lowercase, whil
 
 ### Simpler/Clearer Keywords
 
-C++ has a "tradition" of complicated names, keywords or reuse of keywords, simply as to avoid compatibility problems with old code, which may have used one of the new keywords as name (of a variable, function, class, or namespace). Cilia uses simpler, clearer keywords.
+C++ has a "tradition" of complicated names, keywords or reuse of keywords, as to avoid compatibility problems with old code, which may have used one of the new keywords as a name (of a variable, function, class, or namespace). Cilia uses simpler, clearer keywords.
 
 Cilia has
 - `var` instead of ~~`auto`~~ in variable declarations
