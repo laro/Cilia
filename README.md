@@ -154,12 +154,17 @@ Cilia has
 - `Int32` instead of `int32_t` or `qint32`
 
 
-### Avoiding Keywords `typename` or`template`
+### Avoiding Keywords ~~`typename`~~ or ~~`template`~~
 
-No ~~`type[name]`~~ or ~~`template`~~ disambiguators are needed for dependent names in [templates](/advanced/templates/).
+No ~~`typename`~~/`type` or ~~`template`~~ disambiguators are needed for dependent names in [templates](/advanced/templates/).
 
 
-## No Trailing Semicolons
+### Short Smart Pointer Syntax
+
+`T+` instead of `std::unique_ptr<T>`, `T^` instead of `std::shared_ptr<T>`, `T-` instead of `std::weak_ptr<T>`.
+
+
+### No Trailing Semicolons
 
 For better readability.  
 When we are at it, after a quick look at Python, Kotlin, Swift, JavaScript, Julia.
