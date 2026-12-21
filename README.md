@@ -161,7 +161,7 @@ No ~~`typename`~~/`type` or ~~`template`~~ disambiguators are needed for depende
 
 ### Short Smart Pointer Syntax
 
-`T+` instead of `std::unique_ptr<T>`, `T^` instead of `std::shared_ptr<T>`, `T-` instead of `std::weak_ptr<T>`.
+`T^` instead of `std::shared_ptr<T>`, `T+` instead of `std::unique_ptr<T>`, `T-` instead of `std::weak_ptr<T>`.
 
 
 ### No Trailing Semicolons
