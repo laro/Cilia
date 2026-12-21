@@ -670,7 +670,7 @@
       // Settings menu: contrast slider and font selection.
       // - Without a stored choice, the font group active in custom.css applies;
       //   the menu then marks whichever entry matches that font.
-      // - Closes on outside click and on Escape.
+      // - Closes on outside click/tap, when the window loses focus, and on Escape.
       (function () {
         var menu = document.getElementById("settingsMenu");
         if (!menu) return;
@@ -713,8 +713,14 @@
           if (menu.open) updateChecks();
         });
 
-        document.addEventListener("click", function (e) {
+        // "pointerdown" instead of "click": iOS Safari fires no click on non-interactive elements.
+        document.addEventListener("pointerdown", function (e) {
           if (menu.open && !menu.contains(e.target)) menu.open = false;
+        });
+
+        // Clicks outside the page (browser UI, other windows) only show up as loss of focus.
+        window.addEventListener("blur", function () {
+          menu.open = false;
         });
 
         document.addEventListener("keydown", function (e) {
