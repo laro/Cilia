@@ -121,7 +121,7 @@ In lowerCamelCase, acronyms at the beginning of a name are fully lowercase, whil
 > I just can't stand "Id"[^2], "Io"[^3], or "Rgba".  
 > So kudos to Swift for bringing back this classic C++ style. Fashion repeats itself.
 
-[^2]: Unless referring to Freud's psychoanalytic concept of ['id, ego and superego'](https://en.wikipedia.org/wiki/Id,_ego_and_superego).
+[^2]: Unless referring to Freud's psychoanalytic concept of ['Id, ego and superego'](https://en.wikipedia.org/wiki/Id,_ego_and_superego).
 [^3]: Unless referring to Jupiter's moon [Io](https://en.wikipedia.org/wiki/Io_(moon)).
 
 
