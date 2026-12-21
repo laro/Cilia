@@ -199,13 +199,33 @@ h1, h2, h3, h4, h5, h6,
   /* Tell the UA that both schemes are supported (form controls, scrollbars, etc.). */
   color-scheme: light dark;
 
-  /* Site tokens (light) */
-  --cilia-bg: #ffffff;
-  --cilia-fg: #1f2328;
-  --cilia-muted: #57606a;
-  --cilia-border: #d0d7de;
+  /*
+    Site tokens (light)
+    -base: default, -soft / -hard: the two ends of the contrast slider (gear menu).
+  */
+  --cilia-bg-base: #ffffff;
+  --cilia-bg-soft: #f7f7f5;
+  --cilia-bg-hard: #ffffff;
+  --cilia-fg-base: #1f2328;
+  --cilia-fg-soft: #4a5057;
+  --cilia-fg-hard: #000000;
+  --cilia-muted-base: #57606a;
+  --cilia-muted-soft: #656d76;
+  --cilia-muted-hard: #424a53;
+  --cilia-border-base: #d0d7de;
+  --cilia-border-soft: #d8dee4;
+  --cilia-border-hard: #8c959f;
+  --cilia-code-bg-base: #f6f8fa;
+  --cilia-code-bg-soft: #eef0f1;
+  --cilia-code-bg-hard: #f6f8fa;
   --cilia-link: #0969da;
-  --cilia-code-bg: #f6f8fa;
+
+  /* Effective colors; overridden below when the visitor moves the contrast slider. */
+  --cilia-bg: var(--cilia-bg-base);
+  --cilia-fg: var(--cilia-fg-base);
+  --cilia-muted: var(--cilia-muted-base);
+  --cilia-border: var(--cilia-border-base);
+  --cilia-code-bg: var(--cilia-code-bg-base);
 
   /*
     Primer-ish variables used by GitHub Pages themes.
@@ -224,12 +244,42 @@ h1, h2, h3, h4, h5, h6,
 @media (prefers-color-scheme: dark) {
   :root {
     /* Site tokens (dark) */
-    --cilia-bg: #0d1117;
-    --cilia-fg: #c9d1d9;
-    --cilia-muted: #8b949e;
-    --cilia-border: #30363d;
+    --cilia-bg-base: #0d1117;
+    --cilia-bg-soft: #1c2128;
+    --cilia-bg-hard: #000000;
+    --cilia-fg-base: #c9d1d9;
+    --cilia-fg-soft: #a8b1bb;
+    --cilia-fg-hard: #ffffff;
+    --cilia-muted-base: #8b949e;
+    --cilia-muted-soft: #8b949e;
+    --cilia-muted-hard: #b1bac4;
+    --cilia-border-base: #30363d;
+    --cilia-border-soft: #3d444d;
+    --cilia-border-hard: #6e7681;
+    --cilia-code-bg-base: #161b22;
+    --cilia-code-bg-soft: #252b33;
+    --cilia-code-bg-hard: #0d1117;
     --cilia-link: #58a6ff;
-    --cilia-code-bg: #161b22;
+  }
+}
+
+/* Contrast chosen by the visitor via the gear menu. The attribute and
+   --cilia-contrast (0%-100%, distance from the default) are set by a script in
+   _layouts/default.html; without them, the -base colors apply. */
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root[data-cilia-contrast="soft"] {
+    --cilia-bg: color-mix(in srgb, var(--cilia-bg-soft) var(--cilia-contrast), var(--cilia-bg-base));
+    --cilia-fg: color-mix(in srgb, var(--cilia-fg-soft) var(--cilia-contrast), var(--cilia-fg-base));
+    --cilia-muted: color-mix(in srgb, var(--cilia-muted-soft) var(--cilia-contrast), var(--cilia-muted-base));
+    --cilia-border: color-mix(in srgb, var(--cilia-border-soft) var(--cilia-contrast), var(--cilia-border-base));
+    --cilia-code-bg: color-mix(in srgb, var(--cilia-code-bg-soft) var(--cilia-contrast), var(--cilia-code-bg-base));
+  }
+  :root[data-cilia-contrast="hard"] {
+    --cilia-bg: color-mix(in srgb, var(--cilia-bg-hard) var(--cilia-contrast), var(--cilia-bg-base));
+    --cilia-fg: color-mix(in srgb, var(--cilia-fg-hard) var(--cilia-contrast), var(--cilia-fg-base));
+    --cilia-muted: color-mix(in srgb, var(--cilia-muted-hard) var(--cilia-contrast), var(--cilia-muted-base));
+    --cilia-border: color-mix(in srgb, var(--cilia-border-hard) var(--cilia-contrast), var(--cilia-border-base));
+    --cilia-code-bg: color-mix(in srgb, var(--cilia-code-bg-hard) var(--cilia-contrast), var(--cilia-code-bg-base));
   }
 }
 
@@ -631,7 +681,7 @@ nav a[aria-current="location"] {
 }
 
 
-/* Settings menu (gear, top right): font selection */
+/* Settings menu (gear, top right): contrast and font selection */
 nav > ul.nav-main {
   /* Keep centered nav items clear of the gear button. */
   padding-inline: 2.5rem;
@@ -684,6 +734,25 @@ nav > ul.nav-main {
 .settings-menu-heading {
   margin: 0.1rem 0.5rem 0.3rem;
   font-size: 0.8rem;
+  color: var(--color-fg-muted);
+}
+
+.settings-menu-contrast {
+  margin: 0 0.5rem 0.6rem;
+}
+
+.settings-menu-contrast input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--color-fg-default);
+  cursor: pointer;
+}
+
+.settings-menu-contrast-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
   color: var(--color-fg-muted);
 }
 

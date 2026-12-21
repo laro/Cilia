@@ -200,6 +200,21 @@
         var ciliaFont = localStorage.getItem("cilia-font");
         if (ciliaFont) document.documentElement.setAttribute("data-cilia-font", ciliaFont);
       } catch (e) {}
+
+      // Contrast slider: -100 (softest) … 0 (default) … 100 (pure black/white), see custom.css.
+      function ciliaApplyContrast(value) {
+        var root = document.documentElement;
+        var v = Math.max(-100, Math.min(100, Number(value) || 0));
+        if (v === 0) {
+          root.removeAttribute("data-cilia-contrast");
+          root.style.removeProperty("--cilia-contrast");
+        } else {
+          root.setAttribute("data-cilia-contrast", v < 0 ? "soft" : "hard");
+          root.style.setProperty("--cilia-contrast", Math.abs(v) + "%");
+        }
+        return v;
+      }
+      try { ciliaApplyContrast(localStorage.getItem("cilia-contrast")); } catch (e) {}
     </script>
     {% comment %}
       These are used by the keyboard navigation script (ArrowLeft/ArrowRight).
@@ -212,9 +227,9 @@
 
   <body>
     {% comment %}
-      Settings menu (gear icon, top right): lets the visitor pick the site font.
-      The choice is stored in localStorage ("cilia-font") and applied via
-      <html data-cilia-font="...">, see custom.css.
+      Settings menu (gear icon, top right): lets the visitor adjust the contrast and pick the site font.
+      The choices are stored in localStorage ("cilia-contrast", "cilia-font") and applied via
+      <html data-cilia-contrast="..." data-cilia-font="...">, see custom.css.
     {% endcomment %}
     <details class="settings-menu" id="settingsMenu">
       <summary aria-label="Settings" title="Settings">
@@ -223,13 +238,21 @@
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
         </svg>
       </summary>
-      <div class="settings-menu-panel" role="menu" aria-label="Font">
+      <div class="settings-menu-panel">
+        <p class="settings-menu-heading"><label for="contrastSlider">Contrast</label></p>
+        <div class="settings-menu-contrast">
+          <input type="range" id="contrastSlider" min="-100" max="100" step="10" value="0" list="contrastTicks">
+          <datalist id="contrastTicks"><option value="0"></option></datalist>
+          <div class="settings-menu-contrast-labels" aria-hidden="true"><span>Soft</span><span>Max</span></div>
+        </div>
         <p class="settings-menu-heading">Font</p>
-        <button type="button" role="menuitemradio" data-font="lexend" style="font-family: 'Lexend'; font-weight: 300">Lexend</button>
-        <button type="button" role="menuitemradio" data-font="jost" style="font-family: 'Jost'">Jost</button>
-        <button type="button" role="menuitemradio" data-font="nunito-sans" style="font-family: 'Nunito Sans'">Nunito Sans</button>
-        <button type="button" role="menuitemradio" data-font="quicksand" style="font-family: 'Quicksand'">Quicksand</button>
-        <button type="button" role="menuitemradio" data-font="system" style="font-family: -apple-system, 'Lexend', sans-serif">System</button>
+        <div role="menu" aria-label="Font">
+          <button type="button" role="menuitemradio" data-font="lexend" style="font-family: 'Lexend'; font-weight: 300">Lexend</button>
+          <button type="button" role="menuitemradio" data-font="jost" style="font-family: 'Jost'">Jost</button>
+          <button type="button" role="menuitemradio" data-font="nunito-sans" style="font-family: 'Nunito Sans'">Nunito Sans</button>
+          <button type="button" role="menuitemradio" data-font="quicksand" style="font-family: 'Quicksand'">Quicksand</button>
+          <button type="button" role="menuitemradio" data-font="system" style="font-family: -apple-system, 'Lexend', sans-serif">System</button>
+        </div>
       </div>
     </details>
     {% comment %}
@@ -644,7 +667,7 @@
       })();
     </script>
     <script>
-      // Settings menu: font selection.
+      // Settings menu: contrast slider and font selection.
       // - Without a stored choice, the font group active in custom.css applies;
       //   the menu then marks whichever entry matches that font.
       // - Closes on outside click and on Escape.
@@ -677,6 +700,13 @@
             try { localStorage.setItem("cilia-font", font); } catch (e) {}
             updateChecks();
           });
+        });
+
+        var slider = document.getElementById("contrastSlider");
+        try { slider.value = ciliaApplyContrast(localStorage.getItem("cilia-contrast")); } catch (e) {}
+        slider.addEventListener("input", function () {
+          var contrast = ciliaApplyContrast(slider.value);
+          try { localStorage.setItem("cilia-contrast", contrast); } catch (e) {}
         });
 
         menu.addEventListener("toggle", function () {
